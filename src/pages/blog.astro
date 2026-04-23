@@ -2,17 +2,19 @@
 // ============================================================
 // 博客页面 - src/pages/blog.astro
 // ============================================================
-// 使用 import.meta.glob() 动态获取所有博客文章
-// 这样添加新文章时不需要手动更新链接列表
+// 使用 getCollection() 从内容集合中获取文章
+// 替代了之前的 import.meta.glob()
 
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogPost from '../components/BlogPost.astro';
 
-// import.meta.glob() 是 Astro/Vite 内置的文件导入函数
-// 参数 './posts/*.md' 表示匹配 posts 目录下所有 .md 文件
-// eager: true 表示立即导入所有文件（而不是懒加载）
-// Object.values() 将返回的对象转为数组
-const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
+// getCollection('blog') 从内容集合中获取所有博客文章
+// 返回的文章对象包含：
+// - post.id: 文章的唯一标识（文件名去掉扩展名）
+// - post.data: frontmatter 数据（title、pubDate 等）
+// - post.body: 文章正文内容
+const allPosts = await getCollection('blog');
 
 const pageTitle = "我的 Astro 学习博客";
 ---
@@ -21,11 +23,12 @@ const pageTitle = "我的 Astro 学习博客";
   <p>在这里，我将分享我的 Astro 学习之旅。</p>
 
   <!--
-    使用 map() 遍历所有文章，动态生成列表
-    post.url - 文章的访问路径
-    post.frontmatter.title - 文章标题（来自 Markdown frontmatter）
+    使用 post.id 构建文章 URL
+    使用 post.data.title 获取文章标题
   -->
   <ul>
-    {allPosts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} />)}
+    {allPosts.map((post) => (
+      <BlogPost url={`/posts/${post.id}/`} title={post.data.title} />
+    ))}
   </ul>
 </BaseLayout>

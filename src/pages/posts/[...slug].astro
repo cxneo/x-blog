@@ -1,0 +1,41 @@
+---
+// ============================================================
+// 动态博客文章页面 - src/pages/posts/[...slug].astro
+// ============================================================
+// 当博客文章从 src/pages/posts/ 移到 src/blog/（内容集合）后
+// Astro 不再自动为它们生成页面
+// 这个文件负责为每篇文章生成对应的页面
+//
+// [...slug] 是"全捕获路由"语法
+// 它会匹配 /posts/ 下的所有路径，如 /posts/post-1、/posts/post-2 等
+
+import { getCollection, render } from 'astro:content';
+import MarkdownPostLayout from '../../layouts/MarkdownPostLayout.astro';
+
+/**
+ * getStaticPaths() 定义所有需要生成的页面路由
+ * 使用 getCollection('blog') 从内容集合中获取所有文章
+ */
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  // 为每篇文章生成一个路由
+  return posts.map(post => ({
+    params: { slug: post.id },   // 页面路径参数
+    props: { post },             // 传递给页面的文章数据
+  }));
+}
+
+// 获取当前文章
+const { post } = Astro.props;
+// 渲染文章内容（将 Markdown 转为 HTML）
+const { Content } = await render(post);
+---
+
+<!--
+  使用 MarkdownPostLayout 渲染文章
+  post.data 包含 frontmatter 数据（title、pubDate 等）
+  <Content /> 渲染 Markdown 正文
+-->
+<MarkdownPostLayout frontmatter={post.data}>
+  <Content />
+</MarkdownPostLayout>

@@ -1,11 +1,8 @@
 ---
 # ============================================================
-# 博客文章 4 - src/pages/posts/post-4.md
+# 博客文章 4 - src/blog/post-4.md
 # ============================================================
-# 这篇文章用于演示动态文章列表
-# 使用 import.meta.glob() 后，新文章会自动出现在列表中
 
-layout: ../../layouts/MarkdownPostLayout.astro
 title: '我的第四篇博客文章'
 author: 'Astro 学习者'
 description: "这篇文章会自己出现在列表中！"

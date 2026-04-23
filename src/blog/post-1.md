@@ -1,12 +1,10 @@
 ---
 # ============================================================
-# 博客文章 1 - src/pages/posts/post-1.md
+# 博客文章 1 - src/blog/post-1.md
 # ============================================================
-# layout 属性指定此文章使用的布局组件
-# Astro 会自动用 MarkdownPostLayout 包装此文章内容
-# MarkdownPostLayout 内部又嵌套了 BaseLayout
+# 内容集合中的文章不需要指定 layout
+# 布局由 src/pages/posts/[...slug].astro 统一应用
 
-layout: ../../layouts/MarkdownPostLayout.astro
 title: '我的第一篇博客文章'
 pubDate: 2022-07-01
 description: '这是我 Astro 博客的第一篇文章。'
