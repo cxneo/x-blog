@@ -2,9 +2,17 @@
 // ============================================================
 // 博客页面 - src/pages/blog.astro
 // ============================================================
-// 使用 BaseLayout 布局组件
+// 使用 import.meta.glob() 动态获取所有博客文章
+// 这样添加新文章时不需要手动更新链接列表
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogPost from '../components/BlogPost.astro';
+
+// import.meta.glob() 是 Astro/Vite 内置的文件导入函数
+// 参数 './posts/*.md' 表示匹配 posts 目录下所有 .md 文件
+// eager: true 表示立即导入所有文件（而不是懒加载）
+// Object.values() 将返回的对象转为数组
+const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
 
 const pageTitle = "我的 Astro 学习博客";
 ---
@@ -12,9 +20,12 @@ const pageTitle = "我的 Astro 学习博客";
 <BaseLayout pageTitle={pageTitle}>
   <p>在这里，我将分享我的 Astro 学习之旅。</p>
 
+  <!--
+    使用 map() 遍历所有文章，动态生成列表
+    post.url - 文章的访问路径
+    post.frontmatter.title - 文章标题（来自 Markdown frontmatter）
+  -->
   <ul>
-    <li><a href="/posts/post-1/">文章 1</a></li>
-    <li><a href="/posts/post-2/">文章 2</a></li>
-    <li><a href="/posts/post-3/">文章 3</a></li>
+    {allPosts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} />)}
   </ul>
 </BaseLayout>

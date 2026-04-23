@@ -1,0 +1,60 @@
+---
+// ============================================================
+// 动态标签页面 - src/pages/tags/[tag].astro
+// ============================================================
+// 这个文件会为每个标签自动生成一个独立的页面
+// 例如：/tags/astro、/tags/blogging、/tags/community 等
+//
+// 工作原理：
+// 1. 文件名使用 [tag].astro 方括号语法，表示动态路由
+// 2. getStaticPaths() 函数定义了所有要生成的页面路由
+// 3. 每个路由通过 params 传入标签名，通过 props 传入文章数据
+// 4. Astro 会为每个标签生成一个独立的 HTML 页面
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPost from '../../components/BlogPost.astro';
+
+/**
+ * getStaticPaths() 是 Astro 的核心 API 之一
+ * 它返回一个数组，定义了所有需要静态生成的页面路由
+ *
+ * 每个对象包含：
+ * - params: 页面路由参数（对应文件名中的 [tag]）
+ * - props: 传递给页面组件的数据
+ */
+export async function getStaticPaths() {
+  // 获取所有博客文章
+  const allPosts = Object.values(import.meta.glob('../posts/*.md', { eager: true }));
+
+  // 从所有文章中提取不重复的标签列表
+  // 1. map 提取每篇文章的 tags 数组
+  // 2. flat() 将二维数组展平为一维
+  // 3. new Set() 去重
+  // 4. [...展开] 转回数组
+  const uniqueTags = [...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat())];
+
+  // 为每个标签生成一个路由，并过滤出该标签对应的文章
+  return uniqueTags.map((tag) => {
+    // 筛选出包含当前标签的文章
+    const filteredPosts = allPosts.filter((post: any) =>
+      post.frontmatter.tags?.includes(tag)
+    );
+    return {
+      params: { tag },           // 路由参数：标签名
+      props: { posts: filteredPosts }, // 传递给页面的文章列表
+    };
+  });
+}
+
+// 从 Astro.params 获取路由参数（标签名）
+const { tag } = Astro.params;
+// 从 Astro.props 获取文章列表
+const { posts } = Astro.props;
+---
+
+<BaseLayout pageTitle={tag}>
+  <p>包含「{tag}」标签的文章</p>
+  <ul>
+    {posts.map((post: any) => <BlogPost url={post.url} title={post.frontmatter.title} />)}
+  </ul>
+</BaseLayout>
