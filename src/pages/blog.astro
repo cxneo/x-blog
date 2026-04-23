@@ -3,8 +3,9 @@
 // 博客页面 - src/pages/blog.astro
 // ============================================================
 
-// 引入全局样式文件
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 const pageTitle = "我的 Astro 学习博客";
 ---
@@ -17,10 +18,7 @@ const pageTitle = "我的 Astro 学习博客";
     <title>{pageTitle}</title>
   </head>
   <body>
-    <!-- 导航链接 -->
-    <a href="/">首页</a>
-    <a href="/about/">关于</a>
-    <a href="/blog/">博客</a>
+    <Header />
 
     <h1>{pageTitle}</h1>
     <p>在这里，我将分享我的 Astro 学习之旅。</p>
@@ -30,5 +28,10 @@ const pageTitle = "我的 Astro 学习博客";
       <li><a href="/posts/post-2/">文章 2</a></li>
       <li><a href="/posts/post-3/">文章 3</a></li>
     </ul>
+
+    <Footer />
+    <script>
+      import "../scripts/menu.js";
+    </script>
   </body>
 </html>

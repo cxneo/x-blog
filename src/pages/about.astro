@@ -3,13 +3,12 @@
 // 关于页面 - src/pages/about.astro
 // ============================================================
 
-// 引入全局样式文件
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
-// 定义页面标题变量
 const pageTitle = "关于我";
 
-// 定义个人信息对象
 const identity = {
   firstName: "莎拉",
   country: "加拿大",
@@ -17,15 +16,12 @@ const identity = {
   hobbies: ["摄影", "观鸟", "棒球"],
 };
 
-// 定义技能数组
 const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Writing Docs"];
 
-// 定义变量用于条件渲染演示
 const happy = true;
 const finished = false;
 const goal = 3;
 
-// 定义 CSS 变量，可以在 <style> 标签中通过 define:vars 使用
 const skillColor = "crimson";
 const fontWeight = "bold";
 const textCase = "uppercase";
@@ -39,10 +35,7 @@ const textCase = "uppercase";
     <title>{pageTitle}</title>
   </head>
   <body>
-    <!-- 导航链接 -->
-    <a href="/">首页</a>
-    <a href="/about/">关于</a>
-    <a href="/blog/">博客</a>
+    <Header />
 
     <h1>{pageTitle}</h1>
     <h2>……和我的新 Astro 网站！</h2>
@@ -60,7 +53,6 @@ const textCase = "uppercase";
     </ul>
 
     <p>我的技能是：</p>
-    <!-- 给列表项添加 class，方便用 CSS 设置样式 -->
     <ul>
       {skills.map((skill) => <li class="skill">{skill}</li>)}
     </ul>
@@ -68,23 +60,21 @@ const textCase = "uppercase";
     {happy && <p>我非常乐意学习 Astro！</p>}
     {finished && <p>我完成了这节教程！</p>}
     {goal === 3 ? <p>我的目标是在三天内完成。</p> : <p>我的目标不是 3 天。</p>}
+
+    <Footer />
+    <script>
+      import "../scripts/menu.js";
+    </script>
   </body>
 </html>
 
-<!--
-  <style> 标签用于定义当前页面的样式
-  注意：Astro 的 <style> 标签默认是有作用域的，只影响当前文件
-
-  define:vars 指令可以将 frontmatter 中的变量传递给 CSS
-  变量名前加 -- 前缀作为 CSS 自定义属性使用
--->
+<!-- 页面级样式：使用 define:vars 传递 CSS 变量 -->
 <style define:vars={{ skillColor, fontWeight, textCase }}>
   h1 {
     color: purple;
     font-size: 4rem;
   }
   .skill {
-    /* 使用 define:vars 传递的 CSS 变量 */
     color: var(--skillColor);
     font-weight: var(--fontWeight);
     text-transform: var(--textCase);

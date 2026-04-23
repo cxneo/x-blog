@@ -1,0 +1,20 @@
+---
+// ============================================================
+// 页头组件 - src/components/Header.astro
+// ============================================================
+// 这个组件组合了菜单按钮和导航链接
+// 使用 <header> 和 <nav> 语义化 HTML 标签
+
+// 导入子组件
+import Menu from './Menu.astro';
+import Navigation from './Navigation.astro';
+---
+
+<header>
+  <nav>
+    <!-- 菜单按钮（移动端显示） -->
+    <Menu />
+    <!-- 导航链接 -->
+    <Navigation />
+  </nav>
+</header>

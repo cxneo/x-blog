@@ -1,0 +1,15 @@
+---
+// ============================================================
+// 菜单按钮组件 - src/components/Menu.astro
+// ============================================================
+// 这个组件创建一个汉堡菜单按钮，用于在移动端切换导航链接的显示/隐藏
+//
+// 工作原理：
+// 1. 按钮通过 aria-expanded 属性跟踪菜单状态
+// 2. 点击按钮时，JavaScript 会切换 aria-expanded 的值
+// 3. CSS 根据 aria-expanded 的值决定是否显示导航链接
+---
+
+<button aria-expanded="false" aria-controls="main-menu" class="menu">
+  Menu
+</button>

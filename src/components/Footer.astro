@@ -1,0 +1,29 @@
+---
+// ============================================================
+// 页脚组件 - src/components/Footer.astro
+// ============================================================
+// 这个组件会在每个页面底部显示
+
+// 导入社交媒体组件（组件可以嵌套使用）
+import Social from './Social.astro';
+---
+
+<!--
+  页脚区域
+  使用 <Social /> 组件显示社交媒体链接
+  通过 platform 和 username 属性（props）传递参数给子组件
+-->
+<footer>
+  <Social platform="twitter" username="astrodotbuild" />
+  <Social platform="github" username="withastro" />
+  <Social platform="youtube" username="astrodotbuild" />
+</footer>
+
+<style>
+  /* 页脚样式：使用 flexbox 布局 */
+  footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>

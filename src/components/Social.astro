@@ -1,0 +1,27 @@
+---
+// ============================================================
+// 社交媒体组件 - src/components/Social.astro
+// ============================================================
+// 这是一个可复用的组件，接收 props（属性）来显示社交媒体链接
+//
+// 使用方式：<Social platform="github" username="withastro" />
+//
+// 通过 Astro.props 获取父组件传递的属性值
+const { platform, username } = Astro.props;
+---
+
+<!--
+  使用模板字符串（反引号）拼接 URL
+  {platform} 和 {username} 来自上面的 props
+-->
+<a href={`https://www.${platform}.com/${username}`}>{platform}</a>
+
+<style>
+  /* 社交媒体链接样式 */
+  a {
+    padding: 0.5rem 1rem;
+    color: white;
+    background-color: #4c1d95;
+    text-decoration: none;
+  }
+</style>
