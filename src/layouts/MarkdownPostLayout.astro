@@ -1,0 +1,40 @@
+---
+// ============================================================
+// 博客文章布局 - src/layouts/MarkdownPostLayout.astro
+// ============================================================
+// 这个布局专门用于渲染 Markdown 博客文章
+//
+// 工作原理：
+// 1. 在 .md 文件的 frontmatter 中设置 layout 属性指向此文件
+// 2. Astro 会自动将 Markdown 内容作为 slot 传入此布局
+// 3. 通过 Astro.props.frontmatter 可以访问文章的所有 frontmatter 数据
+//
+// 嵌套布局：
+// 这个布局内部使用了 BaseLayout，形成嵌套布局
+// BaseLayout 提供页面整体结构，此布局提供博客文章特有的格式
+
+import BaseLayout from './BaseLayout.astro';
+
+// 获取博客文章的 frontmatter 数据
+const { frontmatter } = Astro.props;
+---
+
+<!--
+  使用 BaseLayout 包装，传入文章标题作为页面标题
+  这样博客文章也会有统一的页面结构（导航、页脚等）
+-->
+<BaseLayout pageTitle={frontmatter.title}>
+  <!-- 显示文章发布日期 -->
+  <p>{frontmatter.pubDate.toString().slice(0, 10)}</p>
+  <!-- 显示文章描述（斜体） -->
+  <p><em>{frontmatter.description}</em></p>
+  <!-- 显示作者 -->
+  <p>作者：{frontmatter.author}</p>
+  <!-- 显示文章图片 -->
+  <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} />
+  <!--
+    <slot /> 会被 Markdown 文件中的正文内容替换
+    这就是 Markdown 内容显示的位置
+  -->
+  <slot />
+</BaseLayout>

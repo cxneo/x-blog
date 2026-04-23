@@ -2,10 +2,11 @@
 # ============================================================
 # 博客文章 1 - src/pages/posts/post-1.md
 # ============================================================
-# 文件顶部的这个区域叫做 frontmatter（前置数据）
-# 使用 YAML 格式编写，包含文章的元数据
-# Astro 可以使用这些数据，但不会自动显示在页面上
+# layout 属性指定此文章使用的布局组件
+# Astro 会自动用 MarkdownPostLayout 包装此文章内容
+# MarkdownPostLayout 内部又嵌套了 BaseLayout
 
+layout: ../../layouts/MarkdownPostLayout.astro
 title: '我的第一篇博客文章'
 pubDate: 2022-07-01
 description: '这是我 Astro 博客的第一篇文章。'
@@ -17,8 +18,6 @@ tags: ["astro", "blogging", "learning in public"]
 ---
 
 # 我的第一篇博客文章
-
-发表于：2022-07-01
 
 欢迎来到我学习关于 Astro 的新博客！在这里，我将分享我建立新网站的学习历程。
 

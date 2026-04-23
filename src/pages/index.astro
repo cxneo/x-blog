@@ -2,34 +2,18 @@
 // ============================================================
 // 首页 - src/pages/index.astro
 // ============================================================
+// 使用 BaseLayout 布局组件，页面只需提供特有内容
 
-// 引入全局样式
-import '../styles/global.css';
-// 引入组件
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const pageTitle = "首页";
 ---
 
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle}</title>
-  </head>
-  <body>
-    <!-- 使用 Header 组件替换原来的导航链接 -->
-    <Header />
-    <h1>{pageTitle}</h1>
-    <!-- 使用 Footer 组件 -->
-    <Footer />
-    <!-- 导入客户端脚本，实现菜单交互 -->
-    <script>
-      import "../scripts/menu.js";
-    </script>
-  </body>
-</html>
+<!--
+  使用 BaseLayout 包装页面内容
+  pageTitle 通过属性传递给布局
+  标签之间的内容会通过 <slot /> 插入到布局中
+-->
+<BaseLayout pageTitle={pageTitle}>
+  <h2>我超棒的博客副标题</h2>
+</BaseLayout>

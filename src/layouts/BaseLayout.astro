@@ -1,0 +1,55 @@
+---
+// ============================================================
+// 基础布局组件 - src/layouts/BaseLayout.astro
+// ============================================================
+// 这是整个网站的基础布局，所有页面都使用这个布局
+//
+// 布局组件的作用：
+// 1. 定义页面的公共结构（HTML head、header、footer）
+// 2. 使用 <slot /> 占位符接收页面特有的内容
+// 3. 通过 props 接收页面传递的参数（如页面标题）
+//
+// 使用方式：
+// <BaseLayout pageTitle="首页">
+//   <h2>这是页面特有内容，会被插入到 slot 位置</h2>
+// </BaseLayout>
+
+// 导入公共组件
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+// 导入全局样式
+import '../styles/global.css';
+
+// 通过 Astro.props 接收页面传递的属性
+// 每个页面会传入自己的 pageTitle
+const { pageTitle } = Astro.props;
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- 使用动态页面标题 -->
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <!-- 公共页头 -->
+    <Header />
+    <!-- 页面标题 -->
+    <h1>{pageTitle}</h1>
+    <!--
+      <slot /> 是 Astro 的插槽机制
+      它会被页面组件中 <BaseLayout> 和 </BaseLayout> 之间的内容替换
+      如果没有子内容，slot 会显示为空
+    -->
+    <slot />
+    <!-- 公共页脚 -->
+    <Footer />
+    <!-- 客户端菜单脚本 -->
+    <script>
+      import "../scripts/menu.js";
+    </script>
+  </body>
+</html>
