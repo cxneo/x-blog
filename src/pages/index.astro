@@ -1,0 +1,26 @@
+---
+// 这是 Astro 组件的 frontmatter（前置脚本区域）
+// 在两个 --- 之间可以写 JavaScript/TypeScript 代码
+// 这些代码在构建时执行，不会发送到浏览器
+---
+
+<!--
+  这是 HTML 模板区域
+  Astro 组件由两部分组成：
+  1. frontmatter（上面的代码区域）- 用于编写逻辑
+  2. HTML 模板（下面）- 用于定义页面结构
+-->
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<!-- Astro.generator 会自动生成当前 Astro 版本的 meta 标签 -->
+		<meta name="generator" content={Astro.generator} />
+		<title>我的 Astro 站点</title>
+	</head>
+	<body>
+		<h1>我的 Astro 站点</h1>
+	</body>
+</html>
