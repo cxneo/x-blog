@@ -2,29 +2,24 @@
 // ============================================================
 // 首页 - src/pages/index.astro
 // ============================================================
-// 这是网站的主页，也是 Astro 项目默认的入口页面
 
-// 定义页面标题变量
+// 引入全局样式文件
+import '../styles/global.css';
+
 const pageTitle = "首页";
 ---
 
-<!--
-  Astro 组件由两部分组成：
-  1. frontmatter（上面的 --- 之间）- 用于编写 JavaScript 逻辑
-  2. HTML 模板（下面）- 用于定义页面结构
--->
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
-    <!-- Astro.generator 会自动生成当前 Astro 版本的 meta 标签 -->
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
   </head>
   <body>
-    <!-- 导航链接 - 使用标准 HTML <a> 标签在页面间导航 -->
+    <!-- 导航链接 -->
     <a href="/">首页</a>
     <a href="/about/">关于</a>
     <a href="/blog/">博客</a>

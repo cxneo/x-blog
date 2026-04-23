@@ -1,0 +1,38 @@
+/*
+ * ============================================================
+ * 全局样式文件 - src/styles/global.css
+ * ============================================================
+ * 这个文件包含整个网站共享的样式
+ * 通过在 .astro 文件的 frontmatter 中 import 引入
+ *
+ * 注意：
+ * - <style> 标签中的样式默认只作用于当前文件（作用域样式）
+ * - global.css 中的样式会应用到所有引入它的页面
+ * - 当两者冲突时，<style> 标签中的本地样式优先级更高
+ */
+
+/* 设置整个页面的基础样式 */
+html {
+  background-color: #f1f5f9;
+  font-family: sans-serif;
+}
+
+/* 设置 body 的布局：居中、最大宽度、内边距 */
+body {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 80ch; /* 80个字符的宽度，适合阅读 */
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+/* 所有元素使用 border-box 盒模型 */
+* {
+  box-sizing: border-box;
+}
+
+/* 标题样式 */
+h1 {
+  margin: 1rem 0;
+  font-size: 2.5rem;
+}
