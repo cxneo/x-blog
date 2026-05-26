@@ -1,0 +1,55 @@
+---
+const { url, title, pubDate, excerpt } = Astro.props;
+
+const dateStr = pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+---
+
+<li class="blog-item">
+  <time datetime={pubDate.toISOString()}>{dateStr}</time>
+  <div class="blog-content">
+    <a href={url}>{title}</a>
+    <p class="excerpt">{excerpt}</p>
+  </div>
+</li>
+
+<style>
+  .blog-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    align-items: baseline;
+  }
+
+  time {
+    flex-shrink: 0;
+    color: #888;
+    font-size: 0.85rem;
+    min-width: 6rem;
+  }
+
+  .blog-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .blog-content a {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .excerpt {
+    margin: 0.3rem 0 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

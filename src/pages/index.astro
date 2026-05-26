@@ -1,25 +1,42 @@
 ---
-// ============================================================
-// 首页 - src/pages/index.astro
-// ============================================================
-
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-// 导入 Preact 组件
-import Greeting from '../components/Greeting';
+import BlogListItem from '../components/BlogListItem.astro';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+function getExcerpt(body: string): string {
+  const text = body
+    .replace(/^---[\s\S]*?---\s*/, '')
+    .replace(/[#*_~`>\[\]()!]/g, '')
+    .replace(/\n+/g, ' ')
+    .trim();
+  return text.length > 100 ? text.slice(0, 100) + '...' : text;
+}
 
 const pageTitle = "首页";
 ---
 
-<!--
-  使用 BaseLayout 包装页面内容
-
-  <Greeting client:load ... /> 是一个 Astro 群岛（Island）
-  - client:load 指令告诉 Astro 在页面加载时发送 JS 到浏览器
-  - 这使得组件可以响应用户交互（如点击按钮）
-  - 没有 client: 指令的组件只渲染为静态 HTML
--->
 <BaseLayout pageTitle={pageTitle}>
-  <h2>我超棒的博客副标题</h2>
-  {/* Astro 群岛：交互式问候组件 */}
-  <Greeting client:load messages={["Hi", "Hello", "Howdy", "Hey there"]} />
+  <ul class="post-list">
+    {sortedPosts.map((post) => (
+      <BlogListItem
+        url={`/posts/${post.id}/`}
+        title={post.data.title}
+        pubDate={post.data.pubDate}
+        excerpt={getExcerpt(post.body)}
+      />
+    ))}
+  </ul>
 </BaseLayout>
+
+<style>
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+</style>
