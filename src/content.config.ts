@@ -36,7 +36,7 @@ const blog = defineCollection({
     image: z.object({            // 图片（对象）
       url: z.string(),           // 图片 URL
       alt: z.string(),           // 图片描述
-    }),
+    }).optional(),
     tags: z.array(z.string()),   // 标签（字符串数组）
   }),
 });

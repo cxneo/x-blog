@@ -19,7 +19,9 @@ const { frontmatter } = Astro.props;
   <!-- 显示作者 -->
   <p>作者：{frontmatter.author}</p>
   <!-- 显示文章图片 -->
-  <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} />
+  {frontmatter.image && (
+    <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} />
+  )}
 
   <!-- 显示文章标签列表，每个标签链接到对应的标签页面 -->
   <div class="tags">
