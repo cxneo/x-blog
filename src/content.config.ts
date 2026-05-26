@@ -27,7 +27,7 @@ import { z } from "astro/zod";
  * schema: 定义 frontmatter 的结构和类型
  */
 const blog = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/blog" }),
+  loader: glob({ pattern: "**/[^_]*.md", base: "./content" }),
   schema: z.object({
     title: z.string(),           // 文章标题（字符串）
     pubDate: z.date(),           // 发布日期（日期类型）
