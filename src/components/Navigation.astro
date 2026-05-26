@@ -1,13 +1,23 @@
 ---
-// ============================================================
-// 导航组件 - src/components/Navigation.astro
-// ============================================================
+const pathname = Astro.url.pathname;
 
+const links = [
+  { href: '/', label: '首页' },
+  { href: '/about/', label: '关于' },
+  { href: '/blog/', label: '博客' },
+  { href: '/tags/', label: '标签' },
+];
 ---
 
 <div id="main-menu" class="nav-links">
-  <a href="/">首页</a>
-  <a href="/about/">关于</a>
-  <a href="/blog/">博客</a>
-  <a href="/tags/">标签</a>
+  {links.map(({ href, label }) => (
+    <a href={href} class:list={[{ active: pathname === href || (href !== '/' && pathname.startsWith(href)) }]}>{label}</a>
+  ))}
 </div>
+
+<style>
+  .nav-links a.active {
+    font-weight: 700;
+    border-bottom: 2px solid #0d0950;
+  }
+</style>

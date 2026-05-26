@@ -26,7 +26,7 @@ function getExcerpt(body: string): string {
         url={`/posts/${post.id}/`}
         title={post.data.title}
         pubDate={post.data.pubDate}
-        excerpt={getExcerpt(post.body)}
+        excerpt={getExcerpt(post.body ?? '')}
       />
     ))}
   </ul>
