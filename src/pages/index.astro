@@ -17,10 +17,9 @@ function getExcerpt(body: string): string {
   return text.length > 100 ? text.slice(0, 100) + '...' : text;
 }
 
-const pageTitle = "首页";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout>
   <ul class="post-list">
     {sortedPosts.map((post) => (
       <BlogListItem

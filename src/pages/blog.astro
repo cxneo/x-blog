@@ -16,10 +16,9 @@ import BlogPost from '../components/BlogPost.astro';
 // - post.body: 文章正文内容
 const allPosts = await getCollection('blog');
 
-const pageTitle = "我的 Astro 学习博客";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout>
   <p>在这里，我将分享我的 Astro 学习之旅。</p>
 
   <!--

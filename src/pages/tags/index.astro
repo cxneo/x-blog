@@ -13,10 +13,9 @@ const allPosts = await getCollection('blog');
 // 提取所有不重复的标签
 const tags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
 
-const pageTitle = "标签索引";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout>
   <div class="tags">
     {tags.map((tag) => (
       <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>

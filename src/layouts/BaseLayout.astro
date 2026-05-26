@@ -20,9 +20,6 @@ import Footer from '../components/Footer.astro';
 // 导入全局样式
 import '../styles/global.css';
 
-// 通过 Astro.props 接收页面传递的属性
-// 每个页面会传入自己的 pageTitle
-const { pageTitle } = Astro.props;
 ---
 
 <html lang="zh-CN">
@@ -31,14 +28,11 @@ const { pageTitle } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <!-- 使用动态页面标题 -->
-    <title>{pageTitle}</title>
+    <title>x-blog</title>
   </head>
   <body>
     <!-- 公共页头 -->
     <Header />
-    <!-- 页面标题 -->
-    <h1>{pageTitle}</h1>
     <!--
       <slot /> 是 Astro 的插槽机制
       它会被页面组件中 <BaseLayout> 和 </BaseLayout> 之间的内容替换
